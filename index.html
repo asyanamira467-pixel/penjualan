@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voting Saran</title>
+<style>
+    :root {
+        --dark-brown: #4A342E;
+        --medium-brown: #7A5C4D;
+        --light-brown: #B8967F;
+        --cream: #F7EFE5;
+        --beige: #E9D5C0;
+        --white: #FFFFFF;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: linear-gradient(180deg, var(--cream) 0%, var(--beige) 100%);
+        color: var(--dark-brown);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        background-color: var(--white);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(74, 52, 46, 0.2);
+        padding: 35px 30px;
+        width: 100%;
+        max-width: 520px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+        transform: translateY(-5px);
+    }
+
+    h1 {
+        color: var(--dark-brown);
+        margin-bottom: 15px;
+        font-weight: 700;
+        font-size: 28px;
+    }
+
+    h2 {
+        color: var(--medium-brown);
+        margin: 20px 0 15px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--medium-brown);
+        text-align: left;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid var(--light-brown);
+        border-radius: 10px;
+        font-size: 15px;
+        background-color: var(--cream);
+        color: var(--dark-brown);
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, select:focus {
+        border-color: var(--medium-brown);
+        box-shadow: 0 0 8px rgba(122, 92, 77, 0.3);
+        outline: none;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, var(--medium-brown), var(--light-brown));
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.3s;
+        margin: 10px 5px;
+        min-width: 150px;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(74, 52, 46, 0.3);
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, var(--light-brown), var(--medium-brown));
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .vote-options {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .vote-option {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .result-bar {
+        background-color: var(--cream);
+        height: 30px;
+        border-radius: 15px;
+        margin: 10px 0;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid var(--light-brown);
+    }
+
+    .result-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--medium-brown), var(--light-brown));
+        border-radius: 15px;
+        transition: width 1s ease-in-out;
+    }
+
+    .result-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--white);
+        font-weight: 600;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .thank-you {
+        margin-top: 25px;
+        padding: 15px;
+        background: linear-gradient(135deg, var(--light-brown), var(--medium-brown));
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 17px;
+        opacity: 0;
+        transform: translateY(15px);
+        transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .thank-you.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .results-container {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid var(--light-brown);
+    }
+
+    .result-item {
+        margin-bottom: 20px;
+    }
+
+    .user-info {
+        margin-top: 15px;
+        font-style: italic;
+        color: var(--medium-brown);
+    }
+</style>
+</head>
+<body>
+    <div class="container" id="login-container">
+        <h1>☕ Selamat Datang!</h1>
+        <div class="form-group">
+            <label for="name">Nama:</label>
+            <input type="text" id="name" placeholder="Masukkan nama Anda">
+        </div>
+        <div class="form-group">
+            <label for="class">Kelas:</label>
+            <select id="class">
+                <option value="">Pilih kelas</option>
+                <option value="10">Kelas 10</option>
+                <option value="11">Kelas 11</option>
+                <option value="12">Kelas 12</option>
+            </select>
+        </div>
+        <button class="btn" id="login-btn">Masuk</button>
+    </div>
+
+    <div class="container hidden" id="vote-container">
+        <h1>✨ Voting Saran</h1>
+        <div class="user-info">
+            Halo, <span id="user-name"></span> dari kelas <span id="user-class"></span>!
+        </div>
+
+        <h2>Pilih ide yang kamu suka:</h2>
+        <div class="vote-options">
+            <div class="vote-option"><button class="btn" id="keychain-btn">Keychain</button></div>
+            <div class="vote-option"><button class="btn" id="food-btn">Makanan</button></div>
+        </div>
+
+        <div id="food-options" class="hidden">
+            <h2>Pilih jenis makanan:</h2>
+            <div class="vote-options">
+                <div class="vote-option"><button class="btn btn-secondary" id="sweet-btn">Makanan Manis</button></div>
+                <div class="vote-option"><button class="btn btn-secondary" id="savory-btn">Makanan Gurih</button></div>
+            </div>
+            <button class="btn" id="back-to-main">Kembali</button>
+        </div>
+
+        <div class="thank-you" id="thank-you-message">Terima kasih telah memberi saran 🤎</div>
+
+        <div class="results-container">
+            <h2>📊 Hasil Voting:</h2>
+            <div class="result-item">
+                <h3>Keychain</h3>
+                <div class="result-bar"><div class="result-fill" id="keychain-fill"></div><div class="result-text" id="keychain-text">0% (0)</div></div>
+            </div>
+            <div class="result-item">
+                <h3>Makanan Manis</h3>
+                <div class="result-bar"><div class="result-fill" id="sweet-fill"></div><div class="result-text" id="sweet-text">0% (0)</div></div>
+            </div>
+            <div class="result-item">
+                <h3>Makanan Gurih</h3>
+                <div class="result-bar"><div class="result-fill" id="savory-fill"></div><div class="result-text" id="savory-text">0% (0)</div></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+let votes = { keychain: 0, sweet: 0, savory: 0 };
+let hasVoted = false;
+
+const loginBtn = document.getElementById('login-btn');
+const keychainBtn = document.getElementById('keychain-btn');
+const foodBtn = document.getElementById('food-btn');
+const sweetBtn = document.getElementById('sweet-btn');
+const savoryBtn = document.getElementById('savory-btn');
+const backBtn = document.getElementById('back-to-main');
+const thankYou = document.getElementById('thank-you-message');
+const loginContainer = document.getElementById('login-container');
+const voteContainer = document.getElementById('vote-container');
+const foodOptions = document.getElementById('food-options');
+const userName = document.getElementById('user-name');
+const userClass = document.getElementById('user-class');
+
+loginBtn.onclick = () => {
+    const name = document.getElementById('name').value.trim();
+    const cls = document.getElementById('class').value;
+    if (!name || !cls) return alert("Masukkan nama dan kelas!");
+    userName.textContent = name;
+    userClass.textContent = cls;
+    loginContainer.classList.add('hidden');
+    voteContainer.classList.remove('hidden');
+};
+
+keychainBtn.onclick = () => vote("keychain");
+foodBtn.onclick = () => {
+    if (hasVoted) return alert("Kamu sudah memilih!");
+    foodOptions.classList.remove("hidden");
+};
+sweetBtn.onclick = () => vote("sweet");
+savoryBtn.onclick = () => vote("savory");
+backBtn.onclick = () => foodOptions.classList.add("hidden");
+
+function vote(option) {
+    if (hasVoted) return alert("Kamu sudah memilih!");
+    votes[option]++;
+    hasVoted = true;
+    updateResults();
+    thankYou.classList.add("show");
+    keychainBtn.disabled = foodBtn.disabled = sweetBtn.disabled = savoryBtn.disabled = true;
+    foodOptions.classList.add("hidden");
+}
+
+function updateResults() {
+    const total = votes.keychain + votes.sweet + votes.savory;
+    const getPercent = val => total > 0 ? Math.round((val / total) * 100) : 0;
+    const updateBar = (id, percent, val) => {
+        document.getElementById(`${id}-fill`).style.width = percent + "%";
+        document.getElementById(`${id}-text`).textContent = `${percent}% (${val})`;
+    };
+    updateBar("keychain", getPercent(votes.keychain), votes.keychain);
+    updateBar("sweet", getPercent(votes.sweet), votes.sweet);
+    updateBar("savory", getPercent(votes.savory), votes.savory);
+}
+</script>
+</body>
+</html>
